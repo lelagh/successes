@@ -4,32 +4,33 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Success Chance</title>
-    <style>
+  <style>
     body {
-        font: 16px Arial, sans-serif;
-        padding: 1rem;
+      font: 16px Arial, sans-serif;
+      padding: 1rem;
     }
 
     label {
-        display: grid;
-        grid-template-columns: 7rem 8rem;
-        align-items: center;
-        margin-bottom: 0.75rem;
+      display: grid;
+      grid-template-columns: 7rem 8rem;
+      align-items: center;
+      margin-bottom: 0.75rem;
     }
 
     input {
-        box-sizing: border-box;
-        width: 8rem;
-        font: inherit;
+      box-sizing: border-box;
+      width: 8rem;
+      font: inherit;
     }
 
     output {
-        font-weight: bold;
+      font-weight: bold;
     }
   </style>
 </head>
 <body>
   <h3>Awake CE Rolls Probability</h3>
+
   <label>
     TN:
     <input id="tn" type="number" min="1" step="1">
@@ -84,7 +85,9 @@
 
       const result = successes > dice
         ? 0
-        : probabilities.slice(successes).reduce((sum, p) => sum + p, 0);
+        : successes === 0
+          ? Math.pow(1 - dieChance, dice)
+          : probabilities.slice(successes).reduce((sum, p) => sum + p, 0);
 
       chanceOutput.textContent = `${(result * 100).toFixed(2)}%`;
     }
